@@ -38,7 +38,6 @@ button{min-height:46px;border-radius:10px;border:2px solid #cfcfca;background:#f
 .shot #top span{color:#fff}
 .shot #back{color:#1d1d1b}
 .lab{background:rgba(255,255,255,.9);border:0;box-shadow:none;padding:1px 5px;font-size:12px;font-weight:bold;direction:rtl;white-space:nowrap}
-.fungus{font-size:21px;line-height:26px;text-align:center;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
 .lab:before{display:none}
 .plot{font-size:11px;padding:0 3px}
 .far .plot{display:none}
@@ -72,7 +71,7 @@ button:focus-visible{outline:3px solid #1a5fb4;outline-offset:1px}
     <li>דרך לא מופיעה? בוחרים <b>ציור דרך</b> וגוררים אצבע לאורכה.</li>
     <li>בסוף לוחצים <b>סיימתי</b>, מצלמים את המסך ושולחים בחזרה.</li>
   </ol>
-  <p style="margin:0 0 12px"><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px" aria-hidden="true"><path d="M9 12h6l1 8q0 2-4 2t-4-2z" fill="#fff6e0" stroke="#3b1d12" stroke-width="1.2"/><path d="M1.5 13Q2 2 12 2t10.5 11q-10.5 3-21 0z" fill="#d9201a" stroke="#3b1d12" stroke-width="1.2"/><circle cx="8" cy="8" r="1.9" fill="#fff"/><circle cx="14" cy="5.6" r="1.5" fill="#fff"/><circle cx="16.8" cy="10.2" r="1.7" fill="#fff"/></svg> דגמנו ב־27.12. נקודה לבנה: חלקה קבועה. נקודה כחולה: חניון.</p>
+  <p style="margin:0 0 12px">עיגול אפור: דגמנו ב־27.12. נקודה לבנה: חלקה קבועה. נקודה כחולה: חניון.</p>
   <button id="ok">הבנתי</button>
 </div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -114,7 +113,7 @@ PARKING.forEach(p=>{const m=L.circleMarker([p[0],p[1]],{radius:7,color:'#fff',we
 PLACES.forEach(p=>L.circleMarker([p[0],p[1]],{radius:7,color:'#fff',weight:2,fillColor:'#7b2fa0',fillOpacity:1,interactive:false}).addTo(map).bindTooltip(p[2],{permanent:true,direction:'top',className:'lab'}));
 PLOTS.forEach(p=>L.circleMarker([p[0],p[1]],{radius:5,color:'#1d1d1b',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(map).bindTooltip(p[2],{permanent:true,direction:'left',offset:[-4,0],className:'lab plot'}));
 const names=()=>$('map').classList.toggle('far',map.getZoom()<15);map.on('zoomend',names);
-SAMPLED.forEach(p=>L.marker([p[0],p[1]],{interactive:false,keyboard:false,icon:L.divIcon({className:'fungus',html:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 12h6l1 8q0 2-4 2t-4-2z" fill="#fff6e0" stroke="#3b1d12" stroke-width="1.2"/><path d="M1.5 13Q2 2 12 2t10.5 11q-10.5 3-21 0z" fill="#d9201a" stroke="#3b1d12" stroke-width="1.2"/><circle cx="8" cy="8" r="1.9" fill="#fff"/><circle cx="14" cy="5.6" r="1.5" fill="#fff"/><circle cx="16.8" cy="10.2" r="1.7" fill="#fff"/></svg>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(map));
+SAMPLED.forEach(p=>L.circleMarker([p[0],p[1]],{radius:6,color:'#fff',weight:1.5,fillColor:'#808080',fillOpacity:1,interactive:false}).addTo(map));
 map.fitBounds(ALL);names();
 $('tools').onclick=e=>{
   const b=e.target.closest('.tool');if(!b)return;tool=b.dataset.t;
